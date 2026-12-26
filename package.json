@@ -1,21 +1,25 @@
 {
   "name": "obsidian-shortcuts-recorder-plugin",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "An Obsidian plugin for recording and managing keyboard shortcuts.",
-  "main": "main.js",
+  "main": "dist/main.js",
   "scripts": {
-    "build": "esbuild src/main.ts --bundle --platform=node --target=es2018 --external:obsidian --outfile=main.js"
+    "build": "tsc --noEmit --skipLibCheck && esbuild src/main.ts --bundle --platform=browser --format=cjs --target=es2020 --external:obsidian --outfile=dist/main.js && cp manifest.json dist/",
+    "test": "node --test",
+    "deploy:local": "npm run build && node scripts/deploy-local.mjs"
   },
   "keywords": [
     "obsidian",
     "plugin",
     "shortcuts"
   ],
-  "author": "Obsidian Shortcuts Recorder Team",
+  "author": "chupaniko",
   "license": "MIT",
   "devDependencies": {
-    "esbuild": "^0.19.11",
-    "obsidian": "^1.5.7",
-    "typescript": "^5.4.5"
-  }
+    "@types/node": "^22.20.8",
+    "esbuild": "^0.28.2",
+    "obsidian": "^1.16.0",
+    "typescript": "^5.9.3"
+  },
+  "private": true
 }

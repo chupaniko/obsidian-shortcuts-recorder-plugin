@@ -19,7 +19,7 @@ export default class ShortcutRecorderPlugin extends Plugin {
         }
 
         const mode = view.getMode();
-        if (mode !== 'source' && mode !== 'live') {
+        if (mode !== 'source') {
           return;
         }
 
